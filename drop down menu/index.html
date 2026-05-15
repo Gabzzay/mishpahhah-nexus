@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mishpahhah Nexus</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Particle canvas background -->
+  <canvas id="particles"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span>
+        <span class="logo-sub">NEXUS</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-close" onclick="hideMenu()" aria-label="Close menu"><i class="fa fa-times"></i></button>
+        <ul>
+          <li><a href="index.html" class="active">HOME</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="services.html">SERVICES</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <button class="nav-open" onclick="showMenu()" aria-label="Open menu"><i class="fa fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-content">
+      <div class="hero-badge">EST. 2024 · GLOBAL INNOVATION HUB</div>
+      <h1 class="hero-title">
+        <span class="line">MISHPAHHAH</span>
+        <span class="line accent">NEXUS</span>
+      </h1>
+      <p class="hero-sub">Building Worlds. Bridging Realms.</p>
+      <p class="hero-desc">Your journey to excellence starts here — where ideas become inventions and creativity meets technology.</p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary">Get Started <i class="fa fa-arrow-right"></i></a>
+        <a href="services.html" class="btn btn-ghost">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="3">0</span><span class="stat-label">Continents</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="6">0</span><span class="stat-label">Service Hubs</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="200">0</span><span class="stat-label">Projects</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== TICKER ===== -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>Innovation Lab</span><span class="dot">◆</span>
+      <span>Creative Studio</span><span class="dot">◆</span>
+      <span>Tech Development</span><span class="dot">◆</span>
+      <span>Invention Hub</span><span class="dot">◆</span>
+      <span>Academy</span><span class="dot">◆</span>
+      <span>Digital Consulting</span><span class="dot">◆</span>
+      <span>Innovation Lab</span><span class="dot">◆</span>
+      <span>Creative Studio</span><span class="dot">◆</span>
+      <span>Tech Development</span><span class="dot">◆</span>
+      <span>Invention Hub</span><span class="dot">◆</span>
+      <span>Academy</span><span class="dot">◆</span>
+      <span>Digital Consulting</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="section services" id="services">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// WHAT WE DO</span>
+        <h2 class="section-title">Services We Offer</h2>
+        <p class="section-desc">We don't just build solutions — we birth ideas, shape creativity, and engineer the future through our specialized hubs.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" style="--delay:0s">
+          <div class="card-icon"><i class="fa fa-flask"></i></div>
+          <h3>Innovation Lab</h3>
+          <p>Idea development, research & problem-solving, tech concept incubation, and rapid prototyping & experimentation.</p>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card" style="--delay:0.1s">
+          <div class="card-icon"><i class="fa fa-paint-brush"></i></div>
+          <h3>Creative Studio</h3>
+          <p>UI/UX design, graphic design & branding, animation & video production, and digital content creation.</p>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card" style="--delay:0.2s">
+          <div class="card-icon"><i class="fa fa-code"></i></div>
+          <h3>Technology Development</h3>
+          <p>Web & mobile app development, software engineering, and AI & automation solutions.</p>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card" style="--delay:0.3s">
+          <div class="card-icon"><i class="fa fa-microchip"></i></div>
+          <h3>Invention Hub</h3>
+          <p>Product design, hardware & IoT solutions, engineering solutions, and patent-ready concept development.</p>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card" style="--delay:0.4s">
+          <div class="card-icon"><i class="fa fa-graduation-cap"></i></div>
+          <h3>Academy</h3>
+          <p>Coding & tech training, Mathematics & STEM education, IGCSE / WAEC / SAT prep, and skill acquisition programs.</p>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card" style="--delay:0.5s">
+          <div class="card-icon"><i class="fa fa-chart-line"></i></div>
+          <h3>Digital Consulting</h3>
+          <p>Business automation, data analysis & systems setup, tech consulting for startups, and digital transformation services.</p>
+          <div class="card-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GLOBAL FOOTPRINT ===== -->
+  <section class="section footprint" id="footprint">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// WHERE WE ARE</span>
+        <h2 class="section-title">Our Global Footprint</h2>
+        <p class="section-desc">From London to Nigeria and South Africa — Mishpahhah Nexus is building innovation across the world.</p>
+      </div>
+      <div class="footprint-grid">
+        <div class="fp-card">
+          <img src="images/London.png" alt="London" />
+          <div class="fp-overlay">
+            <div class="fp-info">
+              <i class="fa fa-location-dot"></i>
+              <h3>LONDON</h3>
+              <p>United Kingdom</p>
+            </div>
+          </div>
+          <div class="fp-label">London</div>
+        </div>
+        <div class="fp-card fp-card--large">
+          <img src="images/Nigeria.png" alt="Nigeria" />
+          <div class="fp-overlay">
+            <div class="fp-info">
+              <i class="fa fa-location-dot"></i>
+              <h3>NIGERIA</h3>
+              <p>West Africa · HQ</p>
+            </div>
+          </div>
+          <div class="fp-label">Nigeria · HQ</div>
+        </div>
+        <div class="fp-card">
+          <img src="images/South Africa.png" alt="South Africa" />
+          <div class="fp-overlay">
+            <div class="fp-info">
+              <i class="fa fa-location-dot"></i>
+              <h3>SOUTH AFRICA</h3>
+              <p>Southern Africa</p>
+            </div>
+          </div>
+          <div class="fp-label">South Africa</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FACILITIES ===== -->
+  <section class="section facilities" id="facilities">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// OUR SPACES</span>
+        <h2 class="section-title">Our Facilities</h2>
+        <p class="section-desc">State-of-the-art workspaces, innovation labs, and creative studios designed to foster collaboration and creativity.</p>
+      </div>
+      <div class="facilities-grid">
+        <div class="fac-card">
+          <img src="images/facilities1.png" alt="Innovation Labs" />
+          <div class="fac-overlay">
+            <h3>INNOVATION LABS</h3>
+            <p>Where breakthroughs begin</p>
+            <a href="services.html" class="fac-link">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="fac-card">
+          <img src="images/facilities2.png" alt="Creative Studios" />
+          <div class="fac-overlay">
+            <h3>CREATIVE STUDIOS</h3>
+            <p>Where visions take shape</p>
+            <a href="services.html" class="fac-link">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="fac-card">
+          <img src="images/facilities3.png" alt="Workspaces" />
+          <div class="fac-overlay">
+            <h3>WORKSPACES</h3>
+            <p>Where teams build the future</p>
+            <a href="services.html" class="fac-link">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="section projects" id="projects">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// FEATURED WORK</span>
+        <h2 class="section-title">Our Projects</h2>
+        <p class="section-desc">Innovations engineered at Mishpahhah Nexus — from clean energy solutions to intelligent automation systems.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img src="images/biogas.png" alt="Biogas Plant" />
+            <div class="project-tag">Energy</div>
+          </div>
+          <div class="project-body">
+            <h3>Biogas Plant</h3>
+            <p>A sustainable energy conversion system transforming organic waste into clean fuel for communities off the grid.</p>
+            <div class="project-stars">
+              <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-stroke"></i>
+            </div>
+            <a href="#" class="project-link">View Project <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img src="images/Electromagnectic generator.png" alt="Electromagnetic Generator" />
+            <div class="project-tag">Engineering</div>
+          </div>
+          <div class="project-body">
+            <h3>Electromagnetic Generator</h3>
+            <p>A next-generation generator harnessing electromagnetic induction to produce reliable, high-efficiency power output.</p>
+            <div class="project-stars">
+              <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+            </div>
+            <a href="#" class="project-link">View Project <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img src="images/Authomatic.png" alt="Authomatic" />
+            <div class="project-tag">Automation</div>
+          </div>
+          <div class="project-body">
+            <h3>Authomatic</h3>
+            <p>An intelligent workflow automation platform reducing manual processes for SMEs across tech and logistics sectors.</p>
+            <div class="project-stars">
+              <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+            </div>
+            <a href="#" class="project-link">View Project <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img src="images/Authomatic Energizer.png" alt="Authomatic Energizer" />
+            <div class="project-tag">Hardware</div>
+          </div>
+          <div class="project-body">
+            <h3>Authomatic Energizer</h3>
+            <p>A smart power management device that monitors, regulates, and optimizes energy usage for residential systems.</p>
+            <div class="project-stars">
+              <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-stroke"></i>
+            </div>
+            <a href="#" class="project-link">View Project <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section testimonials">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// WHAT PEOPLE SAY</span>
+        <h2 class="section-title">Testimonials</h2>
+      </div>
+      <div class="testimonials-track" id="testimonialsTrack">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <p>"Mishpahhah Nexus transformed our startup idea into a fully working product. Their team is exceptional — creative, fast, and deeply technical."</p>
+          <div class="testi-author"><div class="testi-avatar">AK</div><div><strong>Amaka Kalu</strong><span>Founder, TechRise NG</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <p>"The Academy program gave me the skills I needed to land my first tech job. Best learning experience I've had — structured, practical, and inspiring."</p>
+          <div class="testi-author"><div class="testi-avatar">JO</div><div><strong>James Osei</strong><span>Software Developer, Accra</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-stroke"></i></div>
+          <p>"Working with the Creative Studio team was phenomenal. They delivered our brand identity ahead of schedule with zero compromise on quality."</p>
+          <div class="testi-author"><div class="testi-avatar">SN</div><div><strong>Sarah Ndlovu</strong><span>CEO, PixelBridge SA</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <p>"Their Innovation Lab helped us prototype our IoT device in record time. The engineers here are world class — truly a cut above."</p>
+          <div class="testi-author"><div class="testi-avatar">RP</div><div><strong>Raj Patel</strong><span>CTO, GridSense London</span></div></div>
+        </div>
+      </div>
+      <div class="testi-controls">
+        <button onclick="scrollTestimonials(-1)" aria-label="Previous"><i class="fa fa-chevron-left"></i></button>
+        <button onclick="scrollTestimonials(1)" aria-label="Next"><i class="fa fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-inner">
+      <span class="section-tag">// NEXT STEP</span>
+      <h2>Ready to Innovate With Us?</h2>
+      <p>Join a global community of creators, engineers, and visionaries. Let's build something extraordinary together.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-primary">Contact Us <i class="fa fa-arrow-right"></i></a>
+        <a href="about.html" class="btn btn-ghost">Learn About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo footer-logo">
+          <span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span>
+          <span class="logo-sub">NEXUS</span>
+        </div>
+        <p>A global innovation hub dedicated to fostering creativity, technology development, and invention — with presence in London, Nigeria, and South Africa.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Innovation Lab</a></li>
+          <li><a href="#">Creative Studio</a></li>
+          <li><a href="#">Tech Development</a></li>
+          <li><a href="#">Academy</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Locations</h4>
+        <ul>
+          <li><a href="#">London, UK</a></li>
+          <li><a href="#">Ibadan, Nigeria</a></li>
+          <li><a href="#">Johannesburg, SA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Mishpahhah Nexus. All rights reserved. Made with <i class="fa fa-heart" style="color:#f44336"></i> across the globe.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* --- Navbar scroll shrink --- */
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* --- Mobile menu --- */
+    function showMenu() { document.getElementById('navLinks').classList.add('open'); }
+    function hideMenu() { document.getElementById('navLinks').classList.remove('open'); }
+
+    /* --- Animated counter --- */
+    function animateCounters() {
+      document.querySelectorAll('.stat-num').forEach(el => {
+        const target = +el.dataset.target;
+        let count = 0;
+        const step = Math.ceil(target / 60);
+        const tick = setInterval(() => {
+          count = Math.min(count + step, target);
+          el.textContent = count + (target >= 100 ? '+' : '');
+          if (count >= target) clearInterval(tick);
+        }, 30);
+      });
+    }
+
+    /* --- Intersection observer for fade-in and counters --- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          if (e.target.classList.contains('hero-stats')) animateCounters();
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.service-card, .fp-card, .fac-card, .project-card, .testi-card, .hero-stats, .section-header').forEach(el => observer.observe(el));
+
+    /* --- Testimonial scroll --- */
+    function scrollTestimonials(dir) {
+      const track = document.getElementById('testimonialsTrack');
+      track.scrollBy({ left: dir * 360, behavior: 'smooth' });
+    }
+
+    /* --- Particle canvas --- */
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let W, H, pts = [];
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+    for (let i = 0; i < 80; i++) pts.push({ x: Math.random()*2000, y: Math.random()*1000, vx: (Math.random()-.5)*.3, vy: (Math.random()-.5)*.3, r: Math.random()*1.5+.5 });
+    function drawParticles() {
+      ctx.clearRect(0,0,W,H);
+      pts.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(0,200,255,0.35)'; ctx.fill();
+      });
+      pts.forEach((a,i) => pts.slice(i+1).forEach(b => {
+        const dx=a.x-b.x, dy=a.y-b.y, d=Math.sqrt(dx*dx+dy*dy);
+        if (d < 120) { ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.strokeStyle=`rgba(0,180,255,${.15*(1-d/120)})`; ctx.lineWidth=.5; ctx.stroke(); }
+      }));
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+  </script>
+</body>
+</html>

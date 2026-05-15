@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services — Mishpahhah Nexus</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    /* ---- SERVICE TABS ---- */
+    .services-nav-section { background: var(--bg-2); padding: 0 5%; position: relative; z-index: 1; }
+    .services-nav {
+      max-width: var(--max-w); margin: auto;
+      display: flex; gap: 0; border-bottom: 1px solid var(--border);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .services-nav::-webkit-scrollbar { display: none; }
+    .svc-tab {
+      flex-shrink: 0; font-family: var(--font-head); font-size: 0.6rem;
+      letter-spacing: 2px; color: var(--text-dim); padding: 20px 24px;
+      border-bottom: 2px solid transparent; cursor: pointer;
+      background: none; border-left: none; border-right: none; border-top: none;
+      transition: color var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+    .svc-tab:hover { color: var(--text); }
+    .svc-tab.active { color: var(--neon); border-bottom-color: var(--neon); }
+
+    /* ---- SERVICE PANELS ---- */
+    .svc-panel { display: none; }
+    .svc-panel.active { display: block; }
+
+    .svc-detail { background: var(--bg); padding: 80px 5%; position: relative; z-index: 1; }
+    .svc-detail-inner { max-width: var(--max-w); margin: auto; }
+    .svc-split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start; margin-bottom: 80px;
+    }
+    .svc-info .section-tag { display: block; margin-bottom: 12px; }
+    .svc-info h2 {
+      font-family: var(--font-head); font-size: clamp(1.8rem,3vw,2.4rem);
+      font-weight: 700; letter-spacing: 2px; color: var(--text);
+      margin-bottom: 20px; line-height: 1.2;
+    }
+    .svc-info h2 span { color: var(--neon); }
+    .svc-info p { color: var(--text-dim); font-size: 0.93rem; line-height: 1.9; margin-bottom: 14px; }
+    .svc-includes { margin-top: 28px; }
+    .svc-includes h4 {
+      font-family: var(--font-head); font-size: 0.65rem;
+      letter-spacing: 3px; color: var(--text-dim); margin-bottom: 16px;
+    }
+    .svc-includes ul { display: flex; flex-direction: column; gap: 10px; }
+    .svc-includes li {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--text); font-size: 0.88rem;
+    }
+    .svc-includes li i { color: var(--neon); font-size: 0.75rem; flex-shrink: 0; }
+    .svc-visual {
+      border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); position: relative;
+    }
+    .svc-visual img { width: 100%; height: 360px; object-fit: cover; }
+    .svc-visual-tag {
+      position: absolute; top: 16px; left: 16px;
+      font-family: var(--font-head); font-size: 0.55rem; letter-spacing: 3px;
+      color: var(--neon); background: rgba(4,6,15,0.85); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-h); padding: 5px 14px; border-radius: 100px;
+    }
+
+    /* Pricing cards */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .price-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px 28px;
+      position: relative; transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .price-card:hover { border-color: var(--border-h); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,200,255,0.1); }
+    .price-card.featured {
+      border-color: var(--neon); background: linear-gradient(135deg,rgba(0,200,255,0.06),var(--bg-card));
+      animation: pulse-glow 3s ease infinite;
+    }
+    .price-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-head); font-size: 0.55rem; letter-spacing: 3px;
+      color: var(--bg); background: var(--neon); padding: 4px 16px; border-radius: 100px;
+    }
+    .price-tier { font-family: var(--font-head); font-size: 0.65rem; letter-spacing: 3px; color: var(--text-dim); margin-bottom: 12px; }
+    .price-amount { font-family: var(--font-head); font-size: 2.4rem; font-weight: 900; color: var(--text); margin-bottom: 6px; }
+    .price-amount span { font-size: 1rem; color: var(--text-dim); font-weight: 300; }
+    .price-desc { color: var(--text-dim); font-size: 0.8rem; line-height: 1.6; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+    .price-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .price-features li { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 0.85rem; }
+    .price-features li i { color: var(--neon); font-size: 0.7rem; }
+    .price-features li.off { color: var(--text-dim); }
+    .price-features li.off i { color: var(--border-h); }
+
+    /* Process steps */
+    .process-section { background: var(--bg-2); padding: 80px 5%; position: relative; z-index: 1; }
+    .process-inner { max-width: var(--max-w); margin: auto; }
+    .process-steps { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; position: relative; margin-top: 60px; }
+    .process-steps::before {
+      content: ''; position: absolute; top: 32px; left: 10%; right: 10%;
+      height: 1px; background: linear-gradient(90deg, var(--neon), var(--neon-purple), transparent);
+    }
+    .process-step { text-align: center; padding: 0 10px; position: relative; }
+    .step-num {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 20px;
+      background: var(--bg-card); border: 2px solid var(--neon);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; color: var(--neon);
+      box-shadow: 0 0 20px rgba(0,200,255,0.3); position: relative; z-index: 1;
+    }
+    .process-step h4 { font-family: var(--font-head); font-size: 0.7rem; letter-spacing: 1px; color: var(--text); margin-bottom: 8px; }
+    .process-step p { color: var(--text-dim); font-size: 0.78rem; line-height: 1.6; }
+
+    @media(max-width:1024px){ .pricing-grid{grid-template-columns:1fr;max-width:420px;margin:auto;} .process-steps{grid-template-columns:1fr 1fr;} .process-steps::before{display:none;} }
+    @media(max-width:768px){ .svc-split{grid-template-columns:1fr;gap:40px;} }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span><span class="logo-sub">NEXUS</span></a>
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-close" onclick="hideMenu()"><i class="fa fa-times"></i></button>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="services.html" class="active">SERVICES</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <button class="nav-open" onclick="showMenu()"><i class="fa fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-glow"></div>
+    <div class="page-hero-content">
+      <div class="page-hero-badge">6 SPECIALIZED HUBS</div>
+      <h1>What We <span>Build</span></h1>
+      <p>Six interconnected service hubs designed to take your ideas from concept to reality — faster, smarter, and built to last.</p>
+    </div>
+  </section>
+
+  <!-- SERVICE TABS -->
+  <div class="services-nav-section">
+    <div class="services-nav">
+      <button class="svc-tab active" onclick="switchTab(0)">Innovation Lab</button>
+      <button class="svc-tab" onclick="switchTab(1)">Creative Studio</button>
+      <button class="svc-tab" onclick="switchTab(2)">Tech Development</button>
+      <button class="svc-tab" onclick="switchTab(3)">Invention Hub</button>
+      <button class="svc-tab" onclick="switchTab(4)">Academy</button>
+      <button class="svc-tab" onclick="switchTab(5)">Digital Consulting</button>
+    </div>
+  </div>
+
+  <!-- PANELS -->
+  <!-- 1: Innovation Lab -->
+  <div class="svc-panel active" id="panel-0">
+    <div class="svc-detail">
+      <div class="svc-detail-inner">
+        <div class="svc-split">
+          <div class="svc-info reveal">
+            <span class="section-tag">// INNOVATION LAB</span>
+            <h2>Where Ideas <span>Come Alive</span></h2>
+            <p>The Innovation Lab is the beating heart of Mishpahhah Nexus. It's where raw ideas meet rigorous thinking — a structured environment for research, rapid prototyping, and disruptive concept development.</p>
+            <p>Whether you're an entrepreneur with a half-formed idea or a company seeking to reinvent a product line, the Lab provides the tools, mentorship, and space to make it real.</p>
+            <div class="svc-includes">
+              <h4>// WHAT'S INCLUDED</h4>
+              <ul>
+                <li><i class="fa fa-circle-check"></i> Guided idea development workshops</li>
+                <li><i class="fa fa-circle-check"></i> Research & market analysis support</li>
+                <li><i class="fa fa-circle-check"></i> Tech concept incubation (4–12 week programs)</li>
+                <li><i class="fa fa-circle-check"></i> Physical & digital prototyping</li>
+                <li><i class="fa fa-circle-check"></i> Access to our global mentor network</li>
+                <li><i class="fa fa-circle-check"></i> Pitch preparation & investor readiness</li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:28px">Start a Project <i class="fa fa-arrow-right"></i></a>
+          </div>
+          <div class="svc-visual reveal">
+            <img src="images/facilities1.png" alt="Innovation Lab"/>
+            <div class="svc-visual-tag">Innovation Lab</div>
+          </div>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card reveal">
+            <div class="price-tier">STARTER</div>
+            <div class="price-amount">$499<span>/project</span></div>
+            <div class="price-desc">Ideal for individuals and early-stage founders exploring a new idea.</div>
+            <ul class="price-features">
+              <li><i class="fa fa-circle-check"></i> 2-week ideation sprint</li>
+              <li><i class="fa fa-circle-check"></i> Concept validation report</li>
+              <li><i class="fa fa-circle-check"></i> 1 mentor session</li>
+              <li class="off"><i class="fa fa-circle-xmark"></i> Prototyping access</li>
+              <li class="off"><i class="fa fa-circle-xmark"></i> Pitch deck support</li>
+            </ul>
+            <a href="contact.html" class="btn btn-ghost" style="width:100%;justify-content:center">Get Started</a>
+          </div>
+          <div class="price-card featured reveal">
+            <div class="price-badge">MOST POPULAR</div>
+            <div class="price-tier">GROWTH</div>
+            <div class="price-amount">$1,299<span>/project</span></div>
+            <div class="price-desc">For serious founders and SMEs ready to move from idea to prototype.</div>
+            <ul class="price-features">
+              <li><i class="fa fa-circle-check"></i> 6-week full incubation</li>
+              <li><i class="fa fa-circle-check"></i> Market & competitor research</li>
+              <li><i class="fa fa-circle-check"></i> Digital & physical prototype</li>
+              <li><i class="fa fa-circle-check"></i> 4 mentor sessions</li>
+              <li><i class="fa fa-circle-check"></i> Pitch deck + investor intro</li>
+            </ul>
+            <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Get Started</a>
+          </div>
+          <div class="price-card reveal">
+            <div class="price-tier">ENTERPRISE</div>
+            <div class="price-amount">Custom</div>
+            <div class="price-desc">Full-scale innovation partnerships for corporations and institutions.</div>
+            <ul class="price-features">
+              <li><i class="fa fa-circle-check"></i> Dedicated innovation team</li>
+              <li><i class="fa fa-circle-check"></i> Multi-sprint R&D programs</li>
+              <li><i class="fa fa-circle-check"></i> IP strategy & patent support</li>
+              <li><i class="fa fa-circle-check"></i> Monthly board reporting</li>
+              <li><i class="fa fa-circle-check"></i> Global partner network access</li>
+            </ul>
+            <a href="contact.html" class="btn btn-gold" style="width:100%;justify-content:center">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2: Creative Studio -->
+  <div class="svc-panel" id="panel-1">
+    <div class="svc-detail">
+      <div class="svc-detail-inner">
+        <div class="svc-split">
+          <div class="svc-info reveal">
+            <span class="section-tag">// CREATIVE STUDIO</span>
+            <h2>Design That <span>Commands Attention</span></h2>
+            <p>The Mishpahhah Nexus Creative Studio produces work that refuses to be ignored. From brand identities that define markets to animation that transports audiences — we craft with intention and precision.</p>
+            <p>Our studio team combines art direction, motion design, and digital production into cohesive creative experiences for brands, creators, and institutions.</p>
+            <div class="svc-includes">
+              <h4>// CAPABILITIES</h4>
+              <ul>
+                <li><i class="fa fa-circle-check"></i> Brand identity & visual systems</li>
+                <li><i class="fa fa-circle-check"></i> UI/UX design for web & mobile</li>
+                <li><i class="fa fa-circle-check"></i> 2D & 3D animation production</li>
+                <li><i class="fa fa-circle-check"></i> Video production & post-processing</li>
+                <li><i class="fa fa-circle-check"></i> Social media content creation</li>
+                <li><i class="fa fa-circle-check"></i> Print, packaging & marketing design</li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:28px">Brief Us <i class="fa fa-arrow-right"></i></a>
+          </div>
+          <div class="svc-visual reveal">
+            <img src="images/facilities2.png" alt="Creative Studio"/>
+            <div class="svc-visual-tag">Creative Studio</div>
+          </div>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card reveal"><div class="price-tier">BRAND STARTER</div><div class="price-amount">$299<span>/pack</span></div><div class="price-desc">Logo, colour palette, and basic brand guidelines.</div><ul class="price-features"><li><i class="fa fa-circle-check"></i>Logo (3 concepts)</li><li><i class="fa fa-circle-check"></i>Brand guidelines PDF</li><li><i class="fa fa-circle-check"></i>Social media kit</li><li class="off"><i class="fa fa-circle-xmark"></i>Animation</li><li class="off"><i class="fa fa-circle-xmark"></i>Video production</li></ul><a href="contact.html" class="btn btn-ghost" style="width:100%;justify-content:center">Get Started</a></div>
+          <div class="price-card featured reveal"><div class="price-badge">MOST POPULAR</div><div class="price-tier">FULL IDENTITY</div><div class="price-amount">$899<span>/pack</span></div><div class="price-desc">Complete brand identity with motion and digital assets.</div><ul class="price-features"><li><i class="fa fa-circle-check"></i>Full brand system</li><li><i class="fa fa-circle-check"></i>Animated logo intro</li><li><i class="fa fa-circle-check"></i>UI/UX design (1 product)</li><li><i class="fa fa-circle-check"></i>Social media templates</li><li><i class="fa fa-circle-check"></i>Brand film (60s)</li></ul><a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Get Started</a></div>
+          <div class="price-card reveal"><div class="price-tier">STUDIO RETAINER</div><div class="price-amount">$599<span>/month</span></div><div class="price-desc">Ongoing creative support for growing brands.</div><ul class="price-features"><li><i class="fa fa-circle-check"></i>20 hrs creative time</li><li><i class="fa fa-circle-check"></i>Monthly content pack</li><li><i class="fa fa-circle-check"></i>Priority turnaround</li><li><i class="fa fa-circle-check"></i>Dedicated art director</li><li><i class="fa fa-circle-check"></i>Quarterly brand audit</li></ul><a href="contact.html" class="btn btn-gold" style="width:100%;justify-content:center">Contact Us</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3: Tech Development -->
+  <div class="svc-panel" id="panel-2">
+    <div class="svc-detail">
+      <div class="svc-detail-inner">
+        <div class="svc-split">
+          <div class="svc-info reveal">
+            <span class="section-tag">// TECH DEVELOPMENT</span>
+            <h2>Software Built to <span>Scale</span></h2>
+            <p>Our Technology Development hub delivers production-grade web applications, mobile apps, and software systems — engineered for performance, security, and growth.</p>
+            <p>We work across the full stack: from database architecture and API design to pixel-perfect frontend interfaces and intelligent automation layers.</p>
+            <div class="svc-includes">
+              <h4>// TECH STACK</h4>
+              <ul>
+                <li><i class="fa fa-circle-check"></i> Frontend: React, Vue, Next.js, HTML/CSS</li>
+                <li><i class="fa fa-circle-check"></i> Backend: Node.js, Python, Express, MongoDB</li>
+                <li><i class="fa fa-circle-check"></i> Mobile: React Native, Flutter</li>
+                <li><i class="fa fa-circle-check"></i> AI/ML integration & automation</li>
+                <li><i class="fa fa-circle-check"></i> Cloud deployment & DevOps</li>
+                <li><i class="fa fa-circle-check"></i> Quality assurance & testing</li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:28px">Start Building <i class="fa fa-arrow-right"></i></a>
+          </div>
+          <div class="svc-visual reveal">
+            <img src="images/facilities3.png" alt="Tech Development"/>
+            <div class="svc-visual-tag">Tech Development</div>
+          </div>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card reveal"><div class="price-tier">WEB STARTER</div><div class="price-amount">$799<span>/site</span></div><div class="price-desc">Professional website for small businesses and personal brands.</div><ul class="price-features"><li><i class="fa fa-circle-check"></i>Up to 5 pages</li><li><i class="fa fa-circle-check"></i>Mobile responsive</li><li><i class="fa fa-circle-check"></i>Contact form & CMS</li><li class="off"><i class="fa fa-circle-xmark"></i>Custom backend</li><li class="off"><i class="fa fa-circle-xmark"></i>User auth system</li></ul><a href="contact.html" class="btn btn-ghost" style="width:100%;justify-content:center">Get Started</a></div>
+          <div class="price-card featured reveal"><div class="price-badge">MOST POPULAR</div><div class="price-tier">WEB APPLICATION</div><div class="price-amount">$2,499<span>/project</span></div><div class="price-desc">Full-stack web app with auth, dashboard, and API.</div><ul class="price-features"><li><i class="fa fa-circle-check"></i>Custom full-stack build</li><li><i class="fa fa-circle-check"></i>User auth & roles</li><li><i class="fa fa-circle-check"></i>REST/GraphQL API</li><li><i class="fa fa-circle-check"></i>Admin dashboard</li><li><i class="fa fa-circle-check"></i>Cloud deployment</li></ul><a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Get Started</a></div>
+          <div class="price-card reveal"><div class="price-tier">ENTERPRISE</div><div class="price-amount">Custom</div><div class="price-desc">Complex platforms, SaaS products, and large-scale systems.</div><ul class="price-features"><li><i class="fa fa-circle-check"></i>Dedicated dev team</li><li><i class="fa fa-circle-check"></i>Microservices architecture</li><li><i class="fa fa-circle-check"></i>AI/ML integration</li><li><i class="fa fa-circle-check"></i>SLA & ongoing support</li><li><i class="fa fa-circle-check"></i>Security audits</li></ul><a href="contact.html" class="btn btn-gold" style="width:100%;justify-content:center">Contact Us</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4–6: Simpler panels -->
+  <div class="svc-panel" id="panel-3">
+    <div class="svc-detail"><div class="svc-detail-inner"><div class="svc-split"><div class="svc-info reveal"><span class="section-tag">// INVENTION HUB</span><h2>From Blueprint to <span>Reality</span></h2><p>The Invention Hub is for those building something physical. We help inventors, makers, and engineers design, prototype, and commercialise hardware products — from IoT devices to industrial engineering solutions.</p><p>Our team supports the full product development lifecycle, from initial sketches and CAD models through to manufacturing-ready prototypes.</p><div class="svc-includes"><h4>// SERVICES</h4><ul><li><i class="fa fa-circle-check"></i>Product concept & industrial design</li><li><i class="fa fa-circle-check"></i>CAD modelling & 3D rendering</li><li><i class="fa fa-circle-check"></i>Hardware prototyping & PCB design</li><li><i class="fa fa-circle-check"></i>IoT systems & embedded software</li><li><i class="fa fa-circle-check"></i>Patent documentation support</li><li><i class="fa fa-circle-check"></i>Manufacturing liaison & sourcing</li></ul></div><a href="contact.html" class="btn btn-primary" style="margin-top:28px">Build With Us <i class="fa fa-arrow-right"></i></a></div><div class="svc-visual reveal"><img src="images/facilities1.png" alt="Invention Hub"/><div class="svc-visual-tag">Invention Hub</div></div></div></div></div>
+  </div>
+
+  <div class="svc-panel" id="panel-4">
+    <div class="svc-detail"><div class="svc-detail-inner"><div class="svc-split"><div class="svc-info reveal"><span class="section-tag">// ACADEMY</span><h2>Skills That <span>Open Doors</span></h2><p>The Mishpahhah Nexus Academy delivers hands-on, career-focused training across coding, mathematics, STEM, and creative technology. Our programs are built to be practical, accessible, and internationally recognised.</p><p>We train individuals from secondary school level through to professional upskilling — with both in-person and online delivery across our three locations.</p><div class="svc-includes"><h4>// PROGRAMS</h4><ul><li><i class="fa fa-circle-check"></i>Coding bootcamps (Web, Python, Mobile)</li><li><i class="fa fa-circle-check"></i>Mathematics & STEM tutoring</li><li><i class="fa fa-circle-check"></i>IGCSE, WAEC & SAT exam prep</li><li><i class="fa fa-circle-check"></i>UI/UX & graphic design courses</li><li><i class="fa fa-circle-check"></i>Video production & animation</li><li><i class="fa fa-circle-check"></i>Business & entrepreneurship skills</li></ul></div><a href="contact.html" class="btn btn-primary" style="margin-top:28px">Enrol Now <i class="fa fa-arrow-right"></i></a></div><div class="svc-visual reveal"><img src="images/facilities3.png" alt="Academy"/><div class="svc-visual-tag">Academy</div></div></div></div></div>
+  </div>
+
+  <div class="svc-panel" id="panel-5">
+    <div class="svc-detail"><div class="svc-detail-inner"><div class="svc-split"><div class="svc-info reveal"><span class="section-tag">// DIGITAL CONSULTING</span><h2>Smarter Systems, <span>Better Results</span></h2><p>Our Digital Solutions & Consulting arm helps businesses and institutions modernise, automate, and scale their operations using the right technology — without the jargon or the bloat.</p><p>We deliver clear, actionable strategies and then build the systems to execute them — from CRM automation to data analytics pipelines and full digital transformation roadmaps.</p><div class="svc-includes"><h4>// CONSULTING AREAS</h4><ul><li><i class="fa fa-circle-check"></i>Business process automation</li><li><i class="fa fa-circle-check"></i>Data analysis & BI dashboards</li><li><i class="fa fa-circle-check"></i>Systems architecture & tech stack review</li><li><i class="fa fa-circle-check"></i>Digital transformation strategy</li><li><i class="fa fa-circle-check"></i>Tech consulting for startups</li><li><i class="fa fa-circle-check"></i>Staff training & change management</li></ul></div><a href="contact.html" class="btn btn-primary" style="margin-top:28px">Book a Consult <i class="fa fa-arrow-right"></i></a></div><div class="svc-visual reveal"><img src="images/facilities2.png" alt="Digital Consulting"/><div class="svc-visual-tag">Digital Consulting</div></div></div></div></div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="process-section">
+    <div class="process-inner">
+      <div class="section-header">
+        <span class="section-tag">// HOW WE WORK</span>
+        <h2 class="section-title">Our Process</h2>
+        <p class="section-desc">Every project follows a clear, collaborative process — designed to keep you informed and in control at every stage.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal"><div class="step-num">01</div><h4>Discovery</h4><p>We learn your goals, constraints, and vision through structured workshops and interviews.</p></div>
+        <div class="process-step reveal"><div class="step-num">02</div><h4>Strategy</h4><p>We map the solution — architecture, timeline, team structure, and success metrics.</p></div>
+        <div class="process-step reveal"><div class="step-num">03</div><h4>Build</h4><p>Our team executes with weekly check-ins, sprint reviews, and transparent progress tracking.</p></div>
+        <div class="process-step reveal"><div class="step-num">04</div><h4>Test</h4><p>Rigorous QA, user testing, and performance benchmarking before anything ships.</p></div>
+        <div class="process-step reveal"><div class="step-num">05</div><h4>Launch</h4><p>Deployment, handover, documentation, and ongoing support as needed.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-strip">
+    <div class="cta-strip-bg"></div>
+    <div class="cta-strip-inner reveal">
+      <span class="section-tag">// READY?</span>
+      <h2>Let's Build Something Great</h2>
+      <p>Tell us about your project and we'll recommend the right hub, team, and timeline to make it happen.</p>
+      <div class="cta-strip-btns">
+        <a href="contact.html" class="btn btn-primary">Start a Conversation <i class="fa fa-arrow-right"></i></a>
+        <a href="about.html" class="btn btn-ghost">About Mishpahhah Nexus</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="logo"><span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span><span class="logo-sub">NEXUS</span></div><p>A global innovation hub dedicated to fostering creativity, technology development, and invention across London, Nigeria, and South Africa.</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+      <div class="footer-links"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-links"><h4>Services</h4><ul><li><a href="#">Innovation Lab</a></li><li><a href="#">Creative Studio</a></li><li><a href="#">Tech Development</a></li><li><a href="#">Academy</a></li></ul></div>
+      <div class="footer-links"><h4>Locations</h4><ul><li><a href="#">London, UK</a></li><li><a href="#">Ibadan, Nigeria</a></li><li><a href="#">Johannesburg, SA</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Mishpahhah Nexus. All rights reserved. Made with <i class="fa fa-heart" style="color:var(--red)"></i> across the globe.</p></div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60));
+    function showMenu(){document.getElementById('navLinks').classList.add('open');}
+    function hideMenu(){document.getElementById('navLinks').classList.remove('open');}
+    function switchTab(i){
+      document.querySelectorAll('.svc-tab').forEach((t,j)=>t.classList.toggle('active',i===j));
+      document.querySelectorAll('.svc-panel').forEach((p,j)=>p.classList.toggle('active',i===j));
+      // re-observe reveals in new panel
+      document.querySelectorAll('#panel-'+i+' .reveal').forEach(el=>{ el.classList.remove('visible'); setTimeout(()=>obs.observe(el),50); });
+    }
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.12});
+    document.querySelectorAll('.reveal,.section-header').forEach(el=>obs.observe(el));
+    const c=document.getElementById('particles'),ctx=c.getContext('2d');
+    let W,H,pts=[];
+    function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+    resize();window.addEventListener('resize',resize);
+    for(let i=0;i<70;i++)pts.push({x:Math.random()*2000,y:Math.random()*1000,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5});
+    function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,200,255,0.35)';ctx.fill();});pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(0,180,255,${.15*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke();}}));requestAnimationFrame(draw);}
+    draw();
+  </script>
+</body>
+</html>

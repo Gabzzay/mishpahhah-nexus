@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Mishpahhah Nexus</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    /* ---- MISSION SPLIT ---- */
+    .mission { background: var(--bg-2); }
+    .mission-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .mission-text .section-tag { display: block; margin-bottom: 12px; }
+    .mission-text h2 {
+      font-family: var(--font-head); font-size: clamp(1.8rem,3.5vw,2.6rem);
+      font-weight: 700; letter-spacing: 2px; color: var(--text);
+      margin-bottom: 24px; line-height: 1.2;
+    }
+    .mission-text h2 em { font-style: normal; color: var(--neon); }
+    .mission-text p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.9; margin-bottom: 16px; }
+    .mission-text .btn { margin-top: 16px; }
+    .mission-visual {
+      position: relative; border-radius: var(--radius);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .mission-visual img { width: 100%; height: 420px; object-fit: cover; }
+    .mission-visual-badge {
+      position: absolute; bottom: 24px; left: 24px;
+      background: rgba(4,6,15,0.85); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-h); border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    .mission-visual-badge span {
+      font-family: var(--font-head); font-size: 0.6rem;
+      letter-spacing: 3px; color: var(--neon); display: block;
+      margin-bottom: 4px;
+    }
+    .mission-visual-badge strong {
+      font-size: 1.4rem; font-family: var(--font-head); color: var(--text);
+    }
+
+    /* ---- PILLARS ---- */
+    .pillars { background: var(--bg); }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+    }
+    .pillar-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 40px 28px;
+      text-align: center; position: relative; overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .pillar-card:hover {
+      border-color: var(--border-h); transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,200,255,0.1);
+    }
+    .pillar-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .pillar-icon.blue  { background: rgba(0,200,255,0.1);  color: var(--neon); border: 1px solid var(--border-h); }
+    .pillar-icon.purple{ background: rgba(168,85,247,0.1); color: var(--neon-purple); border: 1px solid rgba(168,85,247,0.3); }
+    .pillar-icon.gold  { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid rgba(212,175,55,0.3); }
+    .pillar-card h3 {
+      font-family: var(--font-head); font-size: 0.85rem;
+      letter-spacing: 1px; margin-bottom: 14px; color: var(--text);
+    }
+    .pillar-card p { color: var(--text-dim); font-size: 0.88rem; line-height: 1.7; }
+    .pillar-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at top, rgba(0,200,255,0.04), transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ---- TIMELINE ---- */
+    .timeline-section { background: var(--bg-2); }
+    .timeline { position: relative; max-width: 780px; margin: 0 auto; }
+    .timeline::before {
+      content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 1px; background: linear-gradient(to bottom, var(--neon), var(--neon-purple), transparent);
+      transform: translateX(-50%);
+    }
+    .tl-item {
+      display: flex; gap: 40px; margin-bottom: 60px;
+      align-items: flex-start; position: relative;
+    }
+    .tl-item:nth-child(even) { flex-direction: row-reverse; }
+    .tl-item:nth-child(even) .tl-content { text-align: right; }
+    .tl-content { flex: 1; }
+    .tl-content h3 {
+      font-family: var(--font-head); font-size: 0.85rem;
+      letter-spacing: 1px; color: var(--text); margin-bottom: 10px;
+    }
+    .tl-content p { color: var(--text-dim); font-size: 0.88rem; line-height: 1.7; }
+    .tl-dot {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+      background: var(--bg-card); border: 2px solid var(--neon);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 0.6rem;
+      color: var(--neon); letter-spacing: 1px; z-index: 1;
+      box-shadow: 0 0 16px rgba(0,200,255,0.4);
+    }
+
+    /* ---- TEAM ---- */
+    .team-section { background: var(--bg); }
+    .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    .team-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; text-align: center;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .team-card:hover { border-color: var(--border-h); transform: translateY(-4px); }
+    .team-avatar {
+      width: 100%; height: 180px;
+      background: linear-gradient(135deg, rgba(0,200,255,0.1), rgba(168,85,247,0.1));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 2.5rem; font-weight: 900;
+      color: var(--neon); border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .team-avatar::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(0,200,255,0.15), transparent 70%);
+    }
+    .team-body { padding: 20px 16px; }
+    .team-body h3 {
+      font-family: var(--font-head); font-size: 0.78rem;
+      letter-spacing: 1px; color: var(--text); margin-bottom: 6px;
+    }
+    .team-body .role {
+      font-size: 0.75rem; color: var(--neon); letter-spacing: 2px;
+      font-family: var(--font-head); margin-bottom: 12px;
+    }
+    .team-body p { color: var(--text-dim); font-size: 0.8rem; line-height: 1.6; margin-bottom: 14px; }
+    .team-socials { display: flex; gap: 8px; justify-content: center; }
+    .team-socials a {
+      width: 30px; height: 30px; border-radius: 6px;
+      border: 1px solid var(--border); display: flex;
+      align-items: center; justify-content: center;
+      color: var(--text-dim); font-size: 0.75rem;
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .team-socials a:hover { border-color: var(--neon); color: var(--neon); }
+
+    /* ---- VALUES ---- */
+    .values-section { background: var(--bg-2); }
+    .values-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .value-item {
+      display: flex; gap: 20px; align-items: flex-start;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      transition: border-color var(--transition);
+    }
+    .value-item:hover { border-color: var(--border-h); }
+    .value-num {
+      font-family: var(--font-head); font-size: 2rem; font-weight: 900;
+      color: rgba(0,200,255,0.15); line-height: 1; flex-shrink: 0;
+      width: 48px;
+    }
+    .value-text h3 {
+      font-family: var(--font-head); font-size: 0.8rem;
+      letter-spacing: 1px; color: var(--text); margin-bottom: 8px;
+    }
+    .value-text p { color: var(--text-dim); font-size: 0.85rem; line-height: 1.7; }
+
+    /* ---- STATS BANNER ---- */
+    .stats-banner {
+      position: relative; z-index: 1;
+      background: linear-gradient(90deg, rgba(0,200,255,0.06), rgba(168,85,247,0.06));
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 60px 5%;
+    }
+    .stats-banner-inner {
+      max-width: var(--max-w); margin: auto;
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; text-align: center;
+    }
+    .stat-block { padding: 20px; }
+    .stat-block .num {
+      font-family: var(--font-head); font-size: 3rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--neon), var(--neon-purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1; margin-bottom: 8px;
+    }
+    .stat-block .lbl {
+      font-family: var(--font-head); font-size: 0.65rem;
+      letter-spacing: 3px; color: var(--text-dim);
+    }
+
+    @media(max-width:1024px){ .team-grid{grid-template-columns:repeat(2,1fr);} .stats-banner-inner{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:768px){ .mission-grid{grid-template-columns:1fr;gap:40px;} .pillars-grid{grid-template-columns:1fr;} .timeline::before{left:22px;} .tl-item,.tl-item:nth-child(even){flex-direction:row;} .tl-item:nth-child(even) .tl-content{text-align:left;} .team-grid{grid-template-columns:1fr;} .values-grid{grid-template-columns:1fr;} .stats-banner-inner{grid-template-columns:1fr 1fr;} }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span><span class="logo-sub">NEXUS</span></a>
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-close" onclick="hideMenu()"><i class="fa fa-times"></i></button>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="about.html" class="active">ABOUT</a></li>
+          <li><a href="services.html">SERVICES</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <button class="nav-open" onclick="showMenu()"><i class="fa fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-glow"></div>
+    <div class="page-hero-content">
+      <div class="page-hero-badge">EST. 2024 · OUR STORY</div>
+      <h1>Who We <span>Are</span></h1>
+      <p>A global innovation hub born from a singular conviction — that the most transformative ideas come from those bold enough to build them.</p>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="section mission">
+    <div class="section-inner">
+      <div class="mission-grid">
+        <div class="mission-text reveal">
+          <span class="section-tag">// OUR MISSION</span>
+          <h2>We <em>Build Worlds</em> and Bridge Realms</h2>
+          <p>Mishpahhah Nexus was founded on the belief that Africa and the world deserve innovation ecosystems that nurture talent, accelerate ideas, and bring inventions to life — regardless of geography.</p>
+          <p>We operate as a full-spectrum innovation hub: part creative studio, part tech laboratory, part academy. Every service we offer exists to close the gap between imagination and reality.</p>
+          <a href="services.html" class="btn btn-primary" style="margin-top:16px">Explore Services <i class="fa fa-arrow-right"></i></a>
+        </div>
+        <div class="mission-visual reveal">
+          <img src="images/facilities2.png" alt="Creative Studio" />
+          <div class="mission-visual-badge">
+            <span>FOUNDED</span>
+            <strong>2024</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BANNER -->
+  <div class="stats-banner">
+    <div class="stats-banner-inner">
+      <div class="stat-block reveal"><div class="num">3</div><div class="lbl">Continents</div></div>
+      <div class="stat-block reveal"><div class="num">6+</div><div class="lbl">Service Hubs</div></div>
+      <div class="stat-block reveal"><div class="num">200+</div><div class="lbl">Projects Completed</div></div>
+      <div class="stat-block reveal"><div class="num">50+</div><div class="lbl">Global Partners</div></div>
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <section class="section pillars">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// WHAT DRIVES US</span>
+        <h2 class="section-title">Three Core Pillars</h2>
+        <p class="section-desc">Everything at Mishpahhah Nexus is built on three foundational commitments that shape how we work and why we exist.</p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card reveal">
+          <div class="pillar-icon blue"><i class="fa fa-lightbulb"></i></div>
+          <h3>Innovation First</h3>
+          <p>Every project begins with a question: what hasn't been tried? We push beyond convention, using research, prototyping, and creative disruption to produce solutions that surprise.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon purple"><i class="fa fa-globe"></i></div>
+          <h3>Global Reach</h3>
+          <p>With hubs in London, Nigeria, and South Africa, we bring diverse cultural intelligence into every product. Global perspective is not a bonus — it is our baseline.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon gold"><i class="fa fa-users"></i></div>
+          <h3>People-Centered</h3>
+          <p>Technology without humanity is machinery. We design every solution around real people — their needs, their contexts, and their aspirations — ensuring what we build actually matters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section timeline-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// OUR JOURNEY</span>
+        <h2 class="section-title">How We Got Here</h2>
+        <p class="section-desc">From a single idea to a multi-continental innovation hub — the Mishpahhah Nexus story.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-content">
+            <h3>The Spark</h3>
+            <p>Mishpahhah Nexus is conceived in Ibadan, Nigeria — a response to the lack of structured innovation spaces for young creators and engineers in West Africa.</p>
+          </div>
+          <div class="tl-dot">2022</div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="tl-item reveal">
+          <div style="flex:1"></div>
+          <div class="tl-dot">2023</div>
+          <div class="tl-content">
+            <h3>First Partnerships</h3>
+            <p>Early partnerships formed in London and Johannesburg. The Academy program is piloted with 30 students, producing its first batch of certified developers and designers.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-content">
+            <h3>Official Launch</h3>
+            <p>Mishpahhah Nexus formally launches across three countries with six service hubs. The Innovation Lab ships its first three hardware prototypes, including the Authomatic Energizer.</p>
+          </div>
+          <div class="tl-dot">2024</div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="tl-item reveal">
+          <div style="flex:1"></div>
+          <div class="tl-dot">2025</div>
+          <div class="tl-content">
+            <h3>Scaling the Vision</h3>
+            <p>The Creative Studio expands with full animation and video production capabilities. Over 200 projects completed. A fourth location is under evaluation in East Africa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section team-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// THE PEOPLE</span>
+        <h2 class="section-title">Meet the Team</h2>
+        <p class="section-desc">A crew of engineers, designers, educators, and entrepreneurs united by one ambition: to build things that last.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-avatar">GA</div>
+          <div class="team-body">
+            <h3>Gabriel Akinrinola</h3>
+            <div class="role">// FOUNDER & CEO</div>
+            <p>Full-stack developer, creative producer, and systems thinker. Drives the vision of Mishpahhah Nexus across all three continents.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-x-twitter"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar" style="color:var(--neon-purple)">AO</div>
+          <div class="team-body">
+            <h3>Adaeze Okonkwo</h3>
+            <div class="role" style="color:var(--neon-purple)">// HEAD OF DESIGN</div>
+            <p>UI/UX strategist and brand architect with a decade of experience shaping identities for startups and enterprise clients.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-behance"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar" style="color:var(--gold)">KM</div>
+          <div class="team-body">
+            <h3>Kwame Mensah</h3>
+            <div class="role" style="color:var(--gold)">// CTO</div>
+            <p>Hardware engineer and IoT specialist based in Accra. Leads the Invention Hub and Technology Development divisions.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+              <a href="#"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar" style="color:var(--green)">SN</div>
+          <div class="team-body">
+            <h3>Sipho Nkosi</h3>
+            <div class="role" style="color:var(--green)">// ACADEMY DIRECTOR</div>
+            <p>Educator and curriculum designer from Johannesburg. Built the Academy's STEM and coding programs from scratch.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-x-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section values-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// WHAT WE STAND FOR</span>
+        <h2 class="section-title">Our Core Values</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-item reveal"><div class="value-num">01</div><div class="value-text"><h3>Integrity Without Compromise</h3><p>We deliver what we promise. Every client, every project, every time — transparency and accountability are non-negotiable at Mishpahhah Nexus.</p></div></div>
+        <div class="value-item reveal"><div class="value-num">02</div><div class="value-text"><h3>Excellence Over Perfection</h3><p>We pursue mastery, not paralysis. Excellence means shipping great work, learning from it, and improving — not waiting for impossible perfection.</p></div></div>
+        <div class="value-item reveal"><div class="value-num">03</div><div class="value-text"><h3>Collaboration Across Borders</h3><p>Our strength is in our diversity. We actively seek voices from different cultures, disciplines, and backgrounds because the best solutions are never monolithic.</p></div></div>
+        <div class="value-item reveal"><div class="value-num">04</div><div class="value-text"><h3>Impact Over Profit</h3><p>We measure success by the lives we improve, the skills we transfer, and the communities we uplift — profit is a result of purpose, not the purpose itself.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-strip">
+    <div class="cta-strip-bg"></div>
+    <div class="cta-strip-inner reveal">
+      <span class="section-tag">// JOIN US</span>
+      <h2>Be Part of the Story</h2>
+      <p>Whether you're a client, partner, student, or collaborator — there's a place for you in the Mishpahhah Nexus ecosystem.</p>
+      <div class="cta-strip-btns">
+        <a href="contact.html" class="btn btn-primary">Get In Touch <i class="fa fa-arrow-right"></i></a>
+        <a href="services.html" class="btn btn-ghost">Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span><span class="logo-sub">NEXUS</span></div>
+        <p>A global innovation hub dedicated to fostering creativity, technology development, and invention across London, Nigeria, and South Africa.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-links"><h4>Services</h4><ul><li><a href="#">Innovation Lab</a></li><li><a href="#">Creative Studio</a></li><li><a href="#">Tech Development</a></li><li><a href="#">Academy</a></li></ul></div>
+      <div class="footer-links"><h4>Locations</h4><ul><li><a href="#">London, UK</a></li><li><a href="#">Ibadan, Nigeria</a></li><li><a href="#">Johannesburg, SA</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Mishpahhah Nexus. All rights reserved. Made with <i class="fa fa-heart" style="color:var(--red)"></i> across the globe.</p></div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60));
+    function showMenu(){document.getElementById('navLinks').classList.add('open');}
+    function hideMenu(){document.getElementById('navLinks').classList.remove('open');}
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.12});
+    document.querySelectorAll('.reveal,.section-header').forEach(el=>obs.observe(el));
+    // particles
+    const c=document.getElementById('particles'),ctx=c.getContext('2d');
+    let W,H,pts=[];
+    function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+    resize();window.addEventListener('resize',resize);
+    for(let i=0;i<70;i++)pts.push({x:Math.random()*2000,y:Math.random()*1000,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5});
+    function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,200,255,0.35)';ctx.fill();});pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(0,180,255,${.15*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke();}}));requestAnimationFrame(draw);}
+    draw();
+  </script>
+</body>
+</html>

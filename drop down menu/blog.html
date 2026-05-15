@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog — Mishpahhah Nexus</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    /* ---- FILTER BAR ---- */
+    .filter-bar { position: relative; z-index: 1; background: var(--bg-2); padding: 0 5%; border-bottom: 1px solid var(--border); }
+    .filter-bar-inner { max-width: var(--max-w); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 20px 0; }
+    .filter-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-tag {
+      font-family: var(--font-head); font-size: 0.6rem; letter-spacing: 2px;
+      color: var(--text-dim); border: 1px solid var(--border); padding: 8px 16px;
+      border-radius: 100px; background: none; cursor: pointer;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .filter-tag:hover, .filter-tag.active { color: var(--neon); border-color: var(--neon); background: rgba(0,200,255,0.05); }
+    .blog-search {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 16px; min-width: 240px;
+      transition: border-color var(--transition);
+    }
+    .blog-search:focus-within { border-color: var(--border-h); }
+    .blog-search i { color: var(--text-dim); font-size: 0.85rem; }
+    .blog-search input { background: none; border: none; outline: none; color: var(--text); font-family: var(--font-body); font-size: 0.85rem; width: 100%; }
+    .blog-search input::placeholder { color: var(--text-dim); }
+
+    /* ---- BLOG GRID ---- */
+    .blog-section { background: var(--bg); }
+    .blog-layout { display: grid; grid-template-columns: 1fr 320px; gap: 40px; align-items: start; }
+
+    /* Featured post */
+    .blog-featured {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+      margin-bottom: 32px;
+    }
+    .blog-featured:hover { border-color: var(--border-h); transform: translateY(-3px); }
+    .blog-featured-img { position: relative; overflow: hidden; height: 340px; }
+    .blog-featured-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .blog-featured:hover .blog-featured-img img { transform: scale(1.04); }
+    .post-category {
+      position: absolute; top: 16px; left: 16px;
+      font-family: var(--font-head); font-size: 0.55rem; letter-spacing: 3px;
+      padding: 5px 14px; border-radius: 100px; border: 1px solid;
+    }
+    .cat-innovation { color: var(--neon); border-color: var(--neon); background: rgba(0,200,255,0.1); }
+    .cat-design { color: var(--neon-purple); border-color: var(--neon-purple); background: rgba(168,85,247,0.1); }
+    .cat-tech { color: var(--gold); border-color: var(--gold); background: rgba(212,175,55,0.1); }
+    .cat-education { color: var(--green); border-color: var(--green); background: rgba(34,197,94,0.1); }
+    .cat-business { color: var(--red); border-color: var(--red); background: rgba(244,67,54,0.1); }
+    .featured-label {
+      position: absolute; top: 16px; right: 16px;
+      font-family: var(--font-head); font-size: 0.55rem; letter-spacing: 3px;
+      color: var(--bg); background: var(--neon); padding: 5px 14px; border-radius: 100px;
+    }
+    .blog-featured-body { padding: 32px; }
+    .post-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+    .post-meta span { font-family: var(--font-head); font-size: 0.6rem; letter-spacing: 2px; color: var(--text-dim); }
+    .post-meta .dot { color: var(--border-h); }
+    .blog-featured-body h2 {
+      font-family: var(--font-head); font-size: clamp(1.2rem,2.5vw,1.8rem);
+      font-weight: 700; letter-spacing: 1px; color: var(--text);
+      margin-bottom: 14px; line-height: 1.3;
+    }
+    .blog-featured-body p { color: var(--text-dim); font-size: 0.92rem; line-height: 1.8; margin-bottom: 24px; }
+    .read-more {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-head); font-size: 0.65rem; letter-spacing: 2px;
+      color: var(--neon); transition: gap var(--transition);
+    }
+    .read-more:hover { gap: 14px; }
+
+    /* Post grid */
+    .posts-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .post-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .post-card:hover { border-color: var(--border-h); transform: translateY(-3px); }
+    .post-card-img { position: relative; overflow: hidden; height: 180px; }
+    .post-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .post-card:hover .post-card-img img { transform: scale(1.06); }
+    .post-card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .post-card-body h3 { font-family: var(--font-head); font-size: 0.82rem; letter-spacing: 1px; color: var(--text); margin: 10px 0; line-height: 1.4; }
+    .post-card-body p { color: var(--text-dim); font-size: 0.83rem; line-height: 1.7; flex: 1; margin-bottom: 16px; }
+    .post-author { display: flex; align-items: center; gap: 10px; margin-top: auto; }
+    .author-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,var(--neon),var(--neon-purple)); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 0.55rem; color: var(--bg); font-weight: 700; flex-shrink: 0; }
+    .author-info strong { display: block; font-size: 0.78rem; color: var(--text); font-weight: 600; }
+    .author-info span { font-size: 0.7rem; color: var(--text-dim); font-family: var(--font-head); letter-spacing: 1px; }
+
+    /* ---- SIDEBAR ---- */
+    .blog-sidebar { display: flex; flex-direction: column; gap: 24px; position: sticky; top: 100px; }
+    .sidebar-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .sidebar-card h4 { font-family: var(--font-head); font-size: 0.65rem; letter-spacing: 3px; color: var(--text); margin-bottom: 20px; }
+    /* Newsletter */
+    .newsletter-form { display: flex; flex-direction: column; gap: 12px; }
+    .newsletter-form p { color: var(--text-dim); font-size: 0.82rem; line-height: 1.7; margin-bottom: 4px; }
+    .newsletter-form input {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: 12px 16px; color: var(--text); font-family: var(--font-body); font-size: 0.85rem;
+      outline: none; transition: border-color var(--transition);
+    }
+    .newsletter-form input:focus { border-color: var(--border-h); }
+    .newsletter-form input::placeholder { color: var(--text-dim); }
+    /* Trending */
+    .trending-list { display: flex; flex-direction: column; gap: 16px; }
+    .trending-item { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+    .trending-num { font-family: var(--font-head); font-size: 1.4rem; font-weight: 900; color: rgba(0,200,255,0.15); line-height: 1; flex-shrink: 0; width: 28px; }
+    .trending-item h5 { font-family: var(--font-head); font-size: 0.72rem; letter-spacing: 0.5px; color: var(--text); margin-bottom: 4px; line-height: 1.3; transition: color var(--transition); }
+    .trending-item:hover h5 { color: var(--neon); }
+    .trending-item span { font-size: 0.7rem; color: var(--text-dim); font-family: var(--font-head); letter-spacing: 1px; }
+    /* Tags cloud */
+    .tags-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-pill { font-family: var(--font-head); font-size: 0.58rem; letter-spacing: 2px; color: var(--text-dim); border: 1px solid var(--border); padding: 6px 12px; border-radius: 100px; cursor: pointer; transition: color var(--transition), border-color var(--transition); }
+    .tag-pill:hover { color: var(--neon); border-color: var(--neon); }
+
+    /* Pagination */
+    .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 40px; }
+    .page-btn { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: none; color: var(--text-dim); font-family: var(--font-head); font-size: 0.75rem; cursor: pointer; transition: border-color var(--transition), color var(--transition); }
+    .page-btn.active { border-color: var(--neon); color: var(--neon); background: rgba(0,200,255,0.05); }
+    .page-btn:hover:not(.active) { border-color: var(--border-h); color: var(--text); }
+
+    @media(max-width:1024px){ .blog-layout{grid-template-columns:1fr;} .blog-sidebar{position:static;} }
+    @media(max-width:640px){ .posts-grid{grid-template-columns:1fr;} .filter-bar-inner{flex-direction:column;align-items:flex-start;} .blog-search{width:100%;} }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span><span class="logo-sub">NEXUS</span></a>
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-close" onclick="hideMenu()"><i class="fa fa-times"></i></button>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="services.html">SERVICES</a></li>
+          <li><a href="blog.html" class="active">BLOG</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <button class="nav-open" onclick="showMenu()"><i class="fa fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-glow"></div>
+    <div class="page-hero-content">
+      <div class="page-hero-badge">INSIGHTS · IDEAS · INNOVATION</div>
+      <h1>The Nexus <span>Blog</span></h1>
+      <p>Thoughts on technology, creativity, entrepreneurship, and the future — from the team building it every day.</p>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div class="filter-bar-inner">
+      <div class="filter-tags">
+        <button class="filter-tag active" onclick="filterPosts('all',this)">All Posts</button>
+        <button class="filter-tag" onclick="filterPosts('innovation',this)">Innovation</button>
+        <button class="filter-tag" onclick="filterPosts('design',this)">Design</button>
+        <button class="filter-tag" onclick="filterPosts('tech',this)">Technology</button>
+        <button class="filter-tag" onclick="filterPosts('education',this)">Education</button>
+        <button class="filter-tag" onclick="filterPosts('business',this)">Business</button>
+      </div>
+      <div class="blog-search">
+        <i class="fa fa-search"></i>
+        <input type="text" placeholder="Search articles..." oninput="searchPosts(this.value)"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG MAIN -->
+  <section class="section blog-section">
+    <div class="section-inner">
+      <div class="blog-layout">
+        <div class="blog-main">
+
+          <!-- FEATURED -->
+          <div class="blog-featured reveal" data-cat="innovation">
+            <div class="blog-featured-img">
+              <img src="images/facilities1.png" alt="Featured Post"/>
+              <div class="post-category cat-innovation">Innovation</div>
+              <div class="featured-label">Featured</div>
+            </div>
+            <div class="blog-featured-body">
+              <div class="post-meta">
+                <span>Gabriel Akinrinola</span>
+                <span class="dot">◆</span>
+                <span>May 12, 2025</span>
+                <span class="dot">◆</span>
+                <span>8 min read</span>
+              </div>
+              <h2>Why Africa's Innovation Deficit Is Actually Its Greatest Opportunity</h2>
+              <p>The narrative around Africa and technology has long focused on what's missing — infrastructure gaps, funding deserts, and skill shortages. But at Mishpahhah Nexus, we've come to see these "deficits" as something entirely different: white space. And white space, in the hands of bold builders, is the most valuable thing in the world.</p>
+              <a href="#" class="read-more">Read Full Article <i class="fa fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- POSTS GRID -->
+          <div class="posts-grid" id="postsGrid">
+
+            <div class="post-card reveal" data-cat="tech">
+              <div class="post-card-img">
+                <img src="images/facilities3.png" alt="Post"/>
+                <div class="post-category cat-tech">Technology</div>
+              </div>
+              <div class="post-card-body">
+                <div class="post-meta"><span>Apr 28, 2025</span><span class="dot">·</span><span>5 min</span></div>
+                <h3>Building Full-Stack Apps with Node.js and MongoDB in 2025</h3>
+                <p>A practical guide to architecting scalable backends with modern tooling — from schema design to deployment on cloud infrastructure.</p>
+                <div class="post-author">
+                  <div class="author-avatar">KM</div>
+                  <div class="author-info"><strong>Kwame Mensah</strong><span>CTO</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="post-card reveal" data-cat="design">
+              <div class="post-card-img">
+                <img src="images/facilities2.png" alt="Post"/>
+                <div class="post-category cat-design">Design</div>
+              </div>
+              <div class="post-card-body">
+                <div class="post-meta"><span>Apr 15, 2025</span><span class="dot">·</span><span>6 min</span></div>
+                <h3>The Death of Generic Design: Why AI Hasn't Killed Creativity</h3>
+                <p>Generative AI has flooded the internet with mediocre visuals. Here's why that's actually great news for designers who understand craft.</p>
+                <div class="post-author">
+                  <div class="author-avatar" style="background:linear-gradient(135deg,var(--neon-purple),var(--neon))">AO</div>
+                  <div class="author-info"><strong>Adaeze Okonkwo</strong><span>Head of Design</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="post-card reveal" data-cat="education">
+              <div class="post-card-img">
+                <img src="images/facilities1.png" alt="Post"/>
+                <div class="post-category cat-education">Education</div>
+              </div>
+              <div class="post-card-body">
+                <div class="post-meta"><span>Mar 30, 2025</span><span class="dot">·</span><span>7 min</span></div>
+                <h3>What IGCSE Students in Nigeria Need to Know About Algebra</h3>
+                <p>A breakdown of the most commonly failed topics in IGCSE Mathematics — and the mental models that make them click instantly.</p>
+                <div class="post-author">
+                  <div class="author-avatar" style="background:linear-gradient(135deg,var(--green),var(--neon))">SN</div>
+                  <div class="author-info"><strong>Sipho Nkosi</strong><span>Academy Director</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="post-card reveal" data-cat="business">
+              <div class="post-card-img">
+                <img src="images/facilities3.png" alt="Post"/>
+                <div class="post-category cat-business">Business</div>
+              </div>
+              <div class="post-card-body">
+                <div class="post-meta"><span>Mar 12, 2025</span><span class="dot">·</span><span>4 min</span></div>
+                <h3>5 Signs Your Startup Needs a Digital Transformation (Now)</h3>
+                <p>If your team still runs on spreadsheets and WhatsApp groups, you're not lean — you're fragile. Here's how to know when to modernise.</p>
+                <div class="post-author">
+                  <div class="author-avatar" style="background:linear-gradient(135deg,var(--gold),var(--red))">GA</div>
+                  <div class="author-info"><strong>Gabriel Akinrinola</strong><span>CEO</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="post-card reveal" data-cat="innovation">
+              <div class="post-card-img">
+                <img src="images/facilities2.png" alt="Post"/>
+                <div class="post-category cat-innovation">Innovation</div>
+              </div>
+              <div class="post-card-body">
+                <div class="post-meta"><span>Feb 22, 2025</span><span class="dot">·</span><span>9 min</span></div>
+                <h3>IoT in West Africa: The Quiet Revolution Nobody Is Talking About</h3>
+                <p>From smart farming to energy management systems, embedded technology is solving hyperlocal African problems in ways Silicon Valley never anticipated.</p>
+                <div class="post-author">
+                  <div class="author-avatar">KM</div>
+                  <div class="author-info"><strong>Kwame Mensah</strong><span>CTO</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="post-card reveal" data-cat="design">
+              <div class="post-card-img">
+                <img src="images/facilities1.png" alt="Post"/>
+                <div class="post-category cat-design">Design</div>
+              </div>
+              <div class="post-card-body">
+                <div class="post-meta"><span>Feb 5, 2025</span><span class="dot">·</span><span>5 min</span></div>
+                <h3>How We Built the Mishpahhah Nexus Brand Identity From Scratch</h3>
+                <p>A behind-the-scenes look at the design decisions, dead ends, and breakthroughs that shaped one of Africa's most distinctive innovation brands.</p>
+                <div class="post-author">
+                  <div class="author-avatar" style="background:linear-gradient(135deg,var(--neon-purple),var(--neon))">AO</div>
+                  <div class="author-info"><strong>Adaeze Okonkwo</strong><span>Head of Design</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /posts-grid -->
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn"><i class="fa fa-chevron-right"></i></button>
+          </div>
+
+        </div><!-- /blog-main -->
+
+        <!-- SIDEBAR -->
+        <aside class="blog-sidebar">
+          <div class="sidebar-card">
+            <h4>// NEWSLETTER</h4>
+            <div class="newsletter-form">
+              <p>Get our latest articles and innovation insights delivered to your inbox every two weeks.</p>
+              <input type="email" placeholder="your@email.com"/>
+              <button class="btn btn-primary" style="width:100%;justify-content:center">Subscribe <i class="fa fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>// TRENDING</h4>
+            <div class="trending-list">
+              <div class="trending-item">
+                <div class="trending-num">01</div>
+                <div><h5>Why Africa's Innovation Deficit Is Actually Its Greatest Opportunity</h5><span>8 min read</span></div>
+              </div>
+              <div class="trending-item">
+                <div class="trending-num">02</div>
+                <div><h5>IoT in West Africa: The Quiet Revolution Nobody Is Talking About</h5><span>9 min read</span></div>
+              </div>
+              <div class="trending-item">
+                <div class="trending-num">03</div>
+                <div><h5>The Death of Generic Design: Why AI Hasn't Killed Creativity</h5><span>6 min read</span></div>
+              </div>
+              <div class="trending-item">
+                <div class="trending-num">04</div>
+                <div><h5>Building Full-Stack Apps with Node.js and MongoDB in 2025</h5><span>5 min read</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>// TOPICS</h4>
+            <div class="tags-cloud">
+              <span class="tag-pill">Innovation</span>
+              <span class="tag-pill">Technology</span>
+              <span class="tag-pill">Design</span>
+              <span class="tag-pill">Education</span>
+              <span class="tag-pill">IoT</span>
+              <span class="tag-pill">AI</span>
+              <span class="tag-pill">Startups</span>
+              <span class="tag-pill">Africa</span>
+              <span class="tag-pill">Coding</span>
+              <span class="tag-pill">STEM</span>
+              <span class="tag-pill">Animation</span>
+              <span class="tag-pill">Strategy</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-strip">
+    <div class="cta-strip-bg"></div>
+    <div class="cta-strip-inner reveal">
+      <span class="section-tag">// WRITE FOR US</span>
+      <h2>Share Your Expertise</h2>
+      <p>We accept guest contributions from engineers, designers, educators, and entrepreneurs. If you have something worth saying, we want to hear it.</p>
+      <div class="cta-strip-btns">
+        <a href="contact.html" class="btn btn-primary">Submit a Pitch <i class="fa fa-arrow-right"></i></a>
+        <a href="about.html" class="btn btn-ghost">About the Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="logo"><span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span><span class="logo-sub">NEXUS</span></div><p>A global innovation hub dedicated to fostering creativity, technology development, and invention across London, Nigeria, and South Africa.</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+      <div class="footer-links"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-links"><h4>Topics</h4><ul><li><a href="#">Innovation</a></li><li><a href="#">Design</a></li><li><a href="#">Technology</a></li><li><a href="#">Education</a></li></ul></div>
+      <div class="footer-links"><h4>Locations</h4><ul><li><a href="#">London, UK</a></li><li><a href="#">Ibadan, Nigeria</a></li><li><a href="#">Johannesburg, SA</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Mishpahhah Nexus. All rights reserved. Made with <i class="fa fa-heart" style="color:var(--red)"></i> across the globe.</p></div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60));
+    function showMenu(){document.getElementById('navLinks').classList.add('open');}
+    function hideMenu(){document.getElementById('navLinks').classList.remove('open');}
+
+    function filterPosts(cat, btn) {
+      document.querySelectorAll('.filter-tag').forEach(t=>t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.post-card, .blog-featured').forEach(card=>{
+        const c = card.dataset.cat;
+        card.style.display = (cat==='all'||c===cat) ? '' : 'none';
+      });
+    }
+    function searchPosts(q) {
+      q = q.toLowerCase();
+      document.querySelectorAll('.post-card').forEach(card=>{
+        const txt = card.innerText.toLowerCase();
+        card.style.display = txt.includes(q) ? '' : 'none';
+      });
+    }
+
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.1});
+    document.querySelectorAll('.reveal,.section-header').forEach(el=>obs.observe(el));
+
+    const c=document.getElementById('particles'),ctx=c.getContext('2d');
+    let W,H,pts=[];
+    function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+    resize();window.addEventListener('resize',resize);
+    for(let i=0;i<70;i++)pts.push({x:Math.random()*2000,y:Math.random()*1000,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5});
+    function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,200,255,0.35)';ctx.fill();});pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(0,180,255,${.15*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke();}}));requestAnimationFrame(draw);}
+    draw();
+  </script>
+</body>
+</html>

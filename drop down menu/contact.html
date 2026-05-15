@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Mishpahhah Nexus</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    /* ---- CONTACT LAYOUT ---- */
+    .contact-section { background: var(--bg); }
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 60px; align-items: start;
+    }
+
+    /* ---- INFO SIDE ---- */
+    .contact-info .section-tag { display: block; margin-bottom: 12px; }
+    .contact-info h2 {
+      font-family: var(--font-head); font-size: clamp(1.8rem,3.5vw,2.8rem);
+      font-weight: 700; letter-spacing: 2px; color: var(--text);
+      margin-bottom: 20px; line-height: 1.2;
+    }
+    .contact-info h2 span { color: var(--neon); }
+    .contact-info > p { color: var(--text-dim); font-size: 0.93rem; line-height: 1.9; margin-bottom: 40px; }
+
+    .contact-methods { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .contact-method {
+      display: flex; gap: 18px; align-items: flex-start;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .contact-method:hover { border-color: var(--border-h); transform: translateX(4px); }
+    .method-icon {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .method-icon.blue  { background: rgba(0,200,255,0.1);  color: var(--neon); border: 1px solid var(--border-h); }
+    .method-icon.purple{ background: rgba(168,85,247,0.1); color: var(--neon-purple); border: 1px solid rgba(168,85,247,0.3); }
+    .method-icon.gold  { background: rgba(212,175,55,0.1); color: var(--gold); border: 1px solid rgba(212,175,55,0.3); }
+    .method-text label { font-family: var(--font-head); font-size: 0.6rem; letter-spacing: 3px; color: var(--text-dim); display: block; margin-bottom: 4px; }
+    .method-text a, .method-text span { color: var(--text); font-size: 0.9rem; }
+    .method-text a:hover { color: var(--neon); }
+
+    /* Locations */
+    .locations-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .location-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 16px; text-align: center;
+      transition: border-color var(--transition);
+    }
+    .location-card:hover { border-color: var(--border-h); }
+    .location-card i { color: var(--red); font-size: 1.1rem; margin-bottom: 10px; display: block; }
+    .location-card h4 { font-family: var(--font-head); font-size: 0.7rem; letter-spacing: 2px; color: var(--text); margin-bottom: 6px; }
+    .location-card p { color: var(--text-dim); font-size: 0.78rem; line-height: 1.5; }
+    .location-hq { border-color: rgba(0,200,255,0.3); }
+
+    /* ---- FORM SIDE ---- */
+    .contact-form-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 44px 40px;
+      position: sticky; top: 100px;
+    }
+    .form-header { margin-bottom: 32px; }
+    .form-header h3 { font-family: var(--font-head); font-size: 1rem; letter-spacing: 2px; color: var(--text); margin-bottom: 8px; }
+    .form-header p { color: var(--text-dim); font-size: 0.85rem; line-height: 1.7; }
+
+    /* Interest selector */
+    .interest-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-bottom: 24px; }
+    .interest-btn {
+      font-family: var(--font-head); font-size: 0.58rem; letter-spacing: 1.5px;
+      color: var(--text-dim); border: 1px solid var(--border);
+      background: none; border-radius: 8px; padding: 12px 8px;
+      cursor: pointer; transition: all var(--transition); text-align: center;
+    }
+    .interest-btn:hover { border-color: var(--border-h); color: var(--text); }
+    .interest-btn.selected { border-color: var(--neon); color: var(--neon); background: rgba(0,200,255,0.05); }
+
+    .form-group { margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group label {
+      display: block; font-family: var(--font-head); font-size: 0.6rem;
+      letter-spacing: 3px; color: var(--text-dim); margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 16px; color: var(--text);
+      font-family: var(--font-body); font-size: 0.88rem; outline: none;
+      transition: border-color var(--transition);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--border-h); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-dim); }
+    .form-group select { color: var(--text-dim); appearance: none; cursor: pointer; }
+    .form-group select option { background: var(--bg-card); }
+    .form-group textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+
+    /* File upload */
+    .file-upload {
+      border: 2px dashed var(--border); border-radius: 8px;
+      padding: 24px; text-align: center; cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+      position: relative;
+    }
+    .file-upload:hover { border-color: var(--border-h); background: rgba(0,200,255,0.02); }
+    .file-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .file-upload i { color: var(--text-dim); font-size: 1.4rem; margin-bottom: 8px; display: block; }
+    .file-upload p { color: var(--text-dim); font-size: 0.8rem; }
+    .file-upload span { color: var(--neon); }
+
+    /* Submit */
+    .form-submit { margin-top: 28px; }
+    .form-submit button { width: 100%; justify-content: center; font-size: 0.75rem; padding: 16px; }
+    .form-note { text-align: center; margin-top: 12px; color: var(--text-dim); font-size: 0.75rem; }
+
+    /* Success state */
+    .form-success {
+      display: none; text-align: center; padding: 60px 20px;
+    }
+    .form-success i { font-size: 3rem; color: var(--neon); margin-bottom: 20px; display: block; animation: pulse-glow 2s ease infinite; }
+    .form-success h3 { font-family: var(--font-head); font-size: 1.1rem; letter-spacing: 2px; color: var(--text); margin-bottom: 12px; }
+    .form-success p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.8; }
+
+    /* ---- FAQ ---- */
+    .faq-section { background: var(--bg-2); }
+    .faq-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .faq-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; background: none; border: none; text-align: left;
+      padding: 22px 24px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      transition: background var(--transition);
+    }
+    .faq-q:hover { background: rgba(0,200,255,0.03); }
+    .faq-q span { font-family: var(--font-head); font-size: 0.75rem; letter-spacing: 1px; color: var(--text); line-height: 1.4; }
+    .faq-q i { color: var(--neon); font-size: 0.8rem; flex-shrink: 0; transition: transform var(--transition); }
+    .faq-item.open .faq-q i { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .faq-item.open .faq-a { max-height: 200px; }
+    .faq-a-inner { padding: 0 24px 22px; color: var(--text-dim); font-size: 0.87rem; line-height: 1.8; }
+
+    @media(max-width:1024px){ .contact-form-card{position:static;} .locations-grid{grid-template-columns:1fr;} }
+    @media(max-width:768px){ .contact-layout{grid-template-columns:1fr;} .form-row{grid-template-columns:1fr;} .faq-grid{grid-template-columns:1fr;} .contact-form-card{padding:28px 20px;} .interest-grid{grid-template-columns:1fr 1fr;} }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span><span class="logo-sub">NEXUS</span></a>
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-close" onclick="hideMenu()"><i class="fa fa-times"></i></button>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="services.html">SERVICES</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="contact.html" class="active">CONTACT</a></li>
+        </ul>
+      </nav>
+      <button class="nav-open" onclick="showMenu()"><i class="fa fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-glow"></div>
+    <div class="page-hero-content">
+      <div class="page-hero-badge">RESPONSE WITHIN 24 HRS</div>
+      <h1>Let's <span>Connect</span></h1>
+      <p>Whether you have a project in mind, a question to ask, or just want to explore what's possible — we want to hear from you.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT MAIN -->
+  <section class="section contact-section">
+    <div class="section-inner">
+      <div class="contact-layout">
+
+        <!-- INFO -->
+        <div class="contact-info reveal">
+          <span class="section-tag">// GET IN TOUCH</span>
+          <h2>Start a <span>Conversation</span></h2>
+          <p>The best projects begin with a conversation. Tell us what you're building, what you're stuck on, or what you want to learn — we'll find the right path forward together.</p>
+
+          <div class="contact-methods">
+            <div class="contact-method">
+              <div class="method-icon blue"><i class="fa fa-envelope"></i></div>
+              <div class="method-text"><label>EMAIL US</label><a href="mailto:mishpahhahnexus@gmail.com">mishpahhahnexus@gmail.com</a></div>
+            </div>
+            <div class="contact-method">
+              <div class="method-icon purple"><i class="fab fa-whatsapp"></i></div>
+              <div class="method-text"><label>WHATSAPP</label><a href="#">+234 8037471603</a></div>
+            </div>
+            <div class="contact-method">
+              <div class="method-icon gold"><i class="fa fa-clock"></i></div>
+              <div class="method-text"><label>RESPONSE TIME</label><span>Within 24 hours on business days</span></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <span class="section-tag">// OUR LOCATIONS</span>
+          </div>
+          <div class="locations-grid">
+            <div class="location-card location-hq">
+              <i class="fa fa-location-dot"></i>
+              <h4>NIGERIA</h4>
+              <p>Ibadan, Oyo State<br/>West Africa · HQ</p>
+            </div>
+            <div class="location-card">
+              <i class="fa fa-location-dot"></i>
+              <h4>LONDON</h4>
+              <p>United Kingdom<br/>Europe Hub</p>
+            </div>
+            <div class="location-card">
+              <i class="fa fa-location-dot"></i>
+              <h4>SOUTH AFRICA</h4>
+              <p>Johannesburg<br/>Southern Africa Hub</p>
+            </div>
+          </div>
+
+          <div style="margin-top:32px">
+            <span class="section-tag" style="display:block;margin-bottom:16px">// FOLLOW US</span>
+            <div class="social-icons">
+              <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="contact-form-card reveal" id="formCard">
+          <div class="form-header">
+            <h3>Send Us a Message</h3>
+            <p>Fill in the form below and one of our team will get back to you within one business day.</p>
+          </div>
+
+          <div style="margin-bottom:20px">
+            <label style="font-family:var(--font-head);font-size:0.6rem;letter-spacing:3px;color:var(--text-dim);display:block;margin-bottom:10px">// I'M INTERESTED IN</label>
+            <div class="interest-grid">
+              <button class="interest-btn" onclick="toggleInterest(this)">Innovation Lab</button>
+              <button class="interest-btn" onclick="toggleInterest(this)">Creative Studio</button>
+              <button class="interest-btn" onclick="toggleInterest(this)">Tech Development</button>
+              <button class="interest-btn" onclick="toggleInterest(this)">Invention Hub</button>
+              <button class="interest-btn" onclick="toggleInterest(this)">Academy</button>
+              <button class="interest-btn" onclick="toggleInterest(this)">Consulting</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>FIRST NAME</label><input type="text" placeholder="John"/></div>
+            <div class="form-group"><label>LAST NAME</label><input type="text" placeholder="Doe"/></div>
+          </div>
+          <div class="form-group"><label>EMAIL ADDRESS</label><input type="email" placeholder="john@example.com"/></div>
+          <div class="form-group"><label>PHONE NUMBER (OPTIONAL)</label><input type="tel" placeholder="+234 800 000 0000"/></div>
+          <div class="form-group">
+            <label>BUDGET RANGE</label>
+            <select>
+              <option value="" disabled selected>Select a range</option>
+              <option>Under $500</option>
+              <option>$500 – $1,500</option>
+              <option>$1,500 – $5,000</option>
+              <option>$5,000 – $20,000</option>
+              <option>$20,000+</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group"><label>YOUR MESSAGE</label><textarea placeholder="Tell us about your project, goals, or questions..."></textarea></div>
+          <div class="form-group">
+            <label>ATTACH A FILE (OPTIONAL)</label>
+            <div class="file-upload">
+              <input type="file" accept=".pdf,.doc,.docx,.png,.jpg"/>
+              <i class="fa fa-cloud-arrow-up"></i>
+              <p>Drag & drop or <span>browse files</span></p>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button class="btn btn-primary" onclick="submitForm()">Send Message <i class="fa fa-paper-plane"></i></button>
+            <p class="form-note">We respect your privacy. Your information is never shared with third parties.</p>
+          </div>
+        </div>
+
+        <!-- Success overlay (hidden by default) -->
+        <div class="form-success" id="formSuccess">
+          <i class="fa fa-circle-check"></i>
+          <h3>Message Received!</h3>
+          <p>Thank you for reaching out to Mishpahhah Nexus. One of our team members will be in touch with you within one business day.</p>
+          <a href="index.html" class="btn btn-primary" style="margin-top:24px;display:inline-flex">Back to Home <i class="fa fa-arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">// COMMON QUESTIONS</span>
+        <h2 class="section-title">Frequently Asked</h2>
+        <p class="section-desc">Quick answers to the questions we get most often.</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item reveal">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>How quickly can you start on a new project?</span><i class="fa fa-plus"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">Most projects begin within 1–2 weeks of signing off on scope and payment. For urgent briefs, we sometimes offer expedited starts — contact us directly to discuss.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Do you work with clients outside Nigeria?</span><i class="fa fa-plus"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">Absolutely. We work with clients across Africa, the UK, and beyond. Most collaboration happens remotely, with the option of in-person sessions at our London or Nigeria locations.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>What currencies and payment methods do you accept?</span><i class="fa fa-plus"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">We accept payments in NGN, GBP, USD, and ZAR. Methods include bank transfer, PayStack, Flutterwave, and international wire. We typically require a 40% deposit to begin work.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Can I enrol in the Academy remotely?</span><i class="fa fa-plus"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">Yes — all Academy programs are available both in-person (Ibadan & Johannesburg) and fully online with live sessions, recorded content, and instructor support.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Do you offer equity-based partnerships for startups?</span><i class="fa fa-plus"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">In select cases, yes. Our Venture Partner program allows us to take on early-stage startups in exchange for a small equity stake. Applications open quarterly — contact us for details.</div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>What happens after a project is delivered?</span><i class="fa fa-plus"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">All projects include a handover package with documentation, source files, and a 30-day support window. Extended maintenance and support retainers are available for ongoing needs.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="logo"><span class="logo-bracket">[</span>MN<span class="logo-bracket">]</span><span class="logo-sub">NEXUS</span></div><p>A global innovation hub dedicated to fostering creativity, technology development, and invention across London, Nigeria, and South Africa.</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-x-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+      <div class="footer-links"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-links"><h4>Services</h4><ul><li><a href="#">Innovation Lab</a></li><li><a href="#">Creative Studio</a></li><li><a href="#">Tech Development</a></li><li><a href="#">Academy</a></li></ul></div>
+      <div class="footer-links"><h4>Locations</h4><ul><li><a href="#">London, UK</a></li><li><a href="#">Ibadan, Nigeria</a></li><li><a href="#">Johannesburg, SA</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Mishpahhah Nexus. All rights reserved. Made with <i class="fa fa-heart" style="color:var(--red)"></i> across the globe.</p></div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60));
+    function showMenu(){document.getElementById('navLinks').classList.add('open');}
+    function hideMenu(){document.getElementById('navLinks').classList.remove('open');}
+
+    function toggleInterest(btn){ btn.classList.toggle('selected'); }
+
+    function submitForm(){
+      document.getElementById('formCard').style.display='none';
+      const s=document.getElementById('formSuccess');
+      s.style.display='block';
+      s.style.gridColumn='2';
+    }
+
+    function toggleFaq(btn){
+      const item=btn.parentElement;
+      const wasOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    }
+
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.1});
+    document.querySelectorAll('.reveal,.section-header').forEach(el=>obs.observe(el));
+
+    const c=document.getElementById('particles'),ctx=c.getContext('2d');
+    let W,H,pts=[];
+    function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+    resize();window.addEventListener('resize',resize);
+    for(let i=0;i<70;i++)pts.push({x:Math.random()*2000,y:Math.random()*1000,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5});
+    function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,200,255,0.35)';ctx.fill();});pts.forEach((a,i)=>pts.slice(i+1).forEach(b=>{const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(0,180,255,${.15*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke();}}));requestAnimationFrame(draw);}
+    draw();
+  </script>
+</body>
+</html>
